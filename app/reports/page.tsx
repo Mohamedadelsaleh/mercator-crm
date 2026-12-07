@@ -44,6 +44,7 @@ export default async function ReportsPage() {
       source,
       deals: rows.length,
       won: won.length,
+      closed: won.length + lost.length,
       winRate: won.length + lost.length > 0 ? won.length / (won.length + lost.length) : 0,
       avg: rows.length ? rows.reduce((s, d) => s + d.amount, 0) / rows.length : 0,
     };
@@ -219,7 +220,7 @@ export default async function ReportsPage() {
                   <Th pl={5}>Source</Th>
                   <Th isNumeric>Deals</Th>
                   <Th isNumeric>Won</Th>
-                  <Th isNumeric>Win rate</Th>
+                  <Th isNumeric>Win rate (closed)</Th>
                   <Th isNumeric pr={5}>Avg size</Th>
                 </Tr>
               </Thead>
@@ -234,6 +235,10 @@ export default async function ReportsPage() {
                     </Td>
                     <Td isNumeric fontFamily="mono" fontSize="11.5px" color="lime.400">
                       {s.won}
+                      <Text as="span" color="mist.500" fontSize="9.5px">
+                        {' '}
+                        / {s.closed}
+                      </Text>
                     </Td>
                     <Td isNumeric fontFamily="mono" fontSize="11.5px" color="mist.300">
                       {Math.round(s.winRate * 100)}%

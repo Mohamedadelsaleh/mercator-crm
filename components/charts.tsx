@@ -177,8 +177,8 @@ export function ActivityHeatmap({
   });
 
   return (
-    <Box px={5} py={4} overflowX="auto">
-      <Box minW="620px">
+    <Box px={5} py={4} overflowX="auto" position="relative">
+      <Box minW={{ base: '420px', md: '0' }}>
         <Flex mb={1.5} position="relative" h="12px">
           {monthLabels.map((m) => (
             <Text
@@ -195,10 +195,10 @@ export function ActivityHeatmap({
         </Flex>
         <Flex gap="3px">
           {weeks.map((week, wi) => (
-            <VStack key={wi} spacing="3px">
+            <VStack key={wi} spacing="3px" flex="1" minW="5px" align="stretch">
               {Array.from({ length: 7 }).map((_, di) => {
                 const cell = week[di];
-                if (!cell) return <Box key={di} w="9px" h="9px" borderRadius="2px" bg="transparent" />;
+                if (!cell) return <Box key={di} w="100%" aspectRatio="1" borderRadius="2px" bg="transparent" />;
                 return (
                   <Tooltip key={cell.date} label={`${cell.date} · ${cell.count} touches`} hasArrow openDelay={80}>
                     <motion.div
@@ -206,7 +206,7 @@ export function ActivityHeatmap({
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.25, delay: Math.min(wi * 0.006, 0.35) }}
                     >
-                      <Box w="9px" h="9px" borderRadius="2px" bg={shade(cell.count)} />
+                      <Box w="100%" aspectRatio="1" minW="5px" borderRadius="2px" bg={shade(cell.count)} />
                     </motion.div>
                   </Tooltip>
                 );

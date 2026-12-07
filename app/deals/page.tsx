@@ -1,4 +1,4 @@
-import { Box, HStack, Text } from '@chakra-ui/react';
+import { Box, Flex, HStack, Text } from '@chakra-ui/react';
 import { getDb } from '@/lib/db';
 import type { Account, Deal } from '@/lib/types';
 import { compactMoney } from '@/lib/format';
@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export default async function DealsPage() {
   const db = await getDb();
   const [deals, accounts, reps] = await Promise.all([
-    db.collection<Deal>('deals').find({}).sort({ amount: -1 }).limit(90).toArray(),
+    db.collection<Deal>('deals').find({}).sort({ amount: -1 }).toArray(),
     db.collection<Account>('accounts').find({}).toArray(),
     db.collection<{ _id: string; name: string }>('reps').find({}).toArray(),
   ]);
@@ -55,6 +55,15 @@ export default async function DealsPage() {
           </Box>
         </HStack>
       </PageHead>
+
+      <Flex mb={2.5} justify="space-between" align="baseline" px={1}>
+        <Text fontSize="10px" letterSpacing="0.14em" textTransform="uppercase" color="mist.500">
+          all {board.length} deals · {open.length} open · each column shows its top 7 by value
+        </Text>
+        <Text fontSize="10px" color="mist.500" fontFamily="mono">
+          same scope as the overview funnel
+        </Text>
+      </Flex>
 
       <Panel p={4}>
         <PipelineBoard deals={board} />
