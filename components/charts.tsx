@@ -177,7 +177,7 @@ export function ActivityHeatmap({
   });
 
   return (
-    <Box px={5} py={4} overflowX="auto" position="relative">
+    <Box px={5} py={4} overflowX="auto" position="relative" css={{ maskImage: 'linear-gradient(to right, black 92%, transparent 100%)' }}>
       <Box minW={{ base: '420px', md: '0' }}>
         <Flex mb={1.5} position="relative" h="12px">
           {monthLabels.map((m) => (

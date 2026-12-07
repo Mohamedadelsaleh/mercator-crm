@@ -28,17 +28,26 @@ export function SectionHead({
 }) {
   return (
     <Flex align="center" justify="space-between" gap={3} px={5} py={3.5} borderBottomWidth="1px" borderColor="ink.800">
-      <HStack spacing={2.5} minW={0}>
-        <Text fontSize="10px" letterSpacing="0.16em" textTransform="uppercase" color="mist.400" fontWeight={600}>
+      <HStack spacing={2.5} minW={0} flex="1">
+        <Text
+          fontSize="10px"
+          letterSpacing="0.16em"
+          textTransform="uppercase"
+          color="mist.400"
+          fontWeight={600}
+          whiteSpace="nowrap"
+        >
           {title}
         </Text>
         {hint ? (
-          <Text fontSize="10.5px" color="mist.500" noOfLines={1}>
+          <Text fontSize="10.5px" color="mist.500" noOfLines={1} display={{ base: 'none', sm: 'block' }}>
             {hint}
           </Text>
         ) : null}
       </HStack>
-      {right}
+      <Box flexShrink={0} whiteSpace="nowrap">
+        {right}
+      </Box>
     </Flex>
   );
 }
