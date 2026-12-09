@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Box, Flex, HStack, Text, VStack, Input, InputGroup, InputLeftElement } from '@chakra-ui/react';
+import { Box, Flex, HStack, Spinner, Text, VStack, Input, InputGroup, InputLeftElement } from '@chakra-ui/react';
+import { NavPendingProvider, NavProgress, useNavPending } from './nav-pending';
 
 const nav = [
   { href: '/', label: 'Overview', key: 'overview' },
@@ -13,10 +14,20 @@ const nav = [
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <NavPendingProvider>
+      <ShellFrame>{children}</ShellFrame>
+    </NavPendingProvider>
+  );
+}
+
+function ShellFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { pendingHref } = useNavPending();
 
   return (
     <Flex minH="100vh" bg="ink.950">
+      <NavProgress />
       <Box
         as="aside"
         w="216px"
@@ -38,12 +49,20 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Text>
         </Flex>
 
-        <VStack align="stretch" spacing={0.5} px={2.5} py={4}>
+        <VStack
+          align="stretch"
+          spacing={0.5}
+          px={2.5}
+          py={4}
+          aria-busy={Boolean(pendingHref)}
+          style={{ pointerEvents: pendingHref ? 'none' : undefined }}
+        >
           <Text px={2.5} pb={2} fontSize="9px" letterSpacing="0.18em" color="mist.500" textTransform="uppercase">
             Workspace
           </Text>
           {nav.map((item) => {
             const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            const pending = item.href === '/' ? pendingHref === '/' : Boolean(pendingHref && pendingHref.startsWith(item.href));
             return (
               <Link key={item.key} href={item.href}>
                 <Flex
@@ -57,8 +76,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   _hover={{ bg: 'ink.800', color: 'mist.100' }}
                   transition="background 120ms ease, color 120ms ease"
                 >
-                  <Box w="4px" h="4px" borderRadius="full" bg={active ? 'lime.400' : 'ink.600'} />
-                  <Text fontSize="12.5px" fontWeight={active ? 600 : 500}>
+                  {pending ? (
+                    <Spinner size="xs" thickness="2px" color="lime.400" speed="0.65s" />
+                  ) : (
+                    <Box w="4px" h="4px" borderRadius="full" bg={active ? 'lime.400' : 'ink.600'} />
+                  )}
+                  <Text fontSize="12.5px" fontWeight={active ? 600 : 500} opacity={pending ? 0.75 : 1}>
                     {item.label}
                   </Text>
                 </Flex>
