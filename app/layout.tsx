@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { Providers } from './providers';
 import { Shell } from '@/components/shell';
@@ -9,6 +9,10 @@ const grotesk = Space_Grotesk({
   weight: ['400', '500', '600', '700'],
 });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['400', '500', '600'] });
+
+export const viewport: Viewport = {
+  themeColor: '#070A0E',
+};
 
 export const metadata: Metadata = {
   title: 'Mercator — revenue operations',
