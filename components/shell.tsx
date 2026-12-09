@@ -162,9 +162,64 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
           </HStack>
         </Flex>
 
-        <Box px={{ base: 4, md: 7 }} py={{ base: 5, md: 7 }} maxW="1400px">
+        <Box px={{ base: 4, md: 7 }} py={{ base: 5, md: 7 }} pb={{ base: '84px', lg: 7 }} maxW="1400px">
           {children}
         </Box>
+      </Box>
+
+      <Box
+        as="nav"
+        aria-label="Sections"
+        display={{ base: 'block', lg: 'none' }}
+        position="fixed"
+        bottom={0}
+        left={0}
+        right={0}
+        zIndex={30}
+        bg="ink.900"
+        borderTopWidth="1px"
+        borderColor="ink.800"
+        aria-busy={Boolean(pendingHref)}
+        style={{ pointerEvents: pendingHref ? 'none' : undefined }}
+        pb="env(safe-area-inset-bottom)"
+      >
+        <Flex align="stretch" px={1} py={1.5}>
+          {nav.map((item) => {
+            const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            const pending = item.href === '/' ? pendingHref === '/' : Boolean(pendingHref && pendingHref.startsWith(item.href));
+            return (
+              <Link key={item.key} href={item.href} style={{ flex: 1, minWidth: 0 }}>
+                <Flex
+                  direction="column"
+                  align="center"
+                  justify="center"
+                  gap={1.5}
+                  py={1.5}
+                  mx={0.5}
+                  borderRadius="8px"
+                  bg={active ? 'ink.800' : 'transparent'}
+                  minW={0}
+                >
+                  {pending ? (
+                    <Spinner size="xs" thickness="2px" color="lime.400" speed="0.65s" />
+                  ) : (
+                    <Box w="5px" h="5px" borderRadius="full" bg={active ? 'lime.400' : 'ink.600'} />
+                  )}
+                  <Text
+                    fontSize="9.5px"
+                    letterSpacing="0.1em"
+                    textTransform="uppercase"
+                    fontWeight={active ? 700 : 500}
+                    color={active ? 'mist.100' : 'mist.400'}
+                    noOfLines={1}
+                  >
+                    {item.label}
+                  </Text>
+                </Flex>
+              </Link>
+            );
+          })}
+        </Flex>
       </Box>
     </Flex>
   );
