@@ -15,6 +15,20 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  openGraph: {
+    images: [
+      {
+        url: "https://mercator-crm-dun.vercel.app/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Mercator revenue operations overview: open pipeline, won this quarter and the revenue chart",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["https://mercator-crm-dun.vercel.app/og.png"],
+  },
   title: 'Mercator — revenue operations',
   description: 'Pipeline, accounts and activity for a revenue team that works the numbers.',
 };
